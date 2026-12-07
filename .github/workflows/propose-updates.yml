@@ -30,9 +30,30 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Look for an open proposal PR
+      # A held PR pauses the weekly run. One left unreviewed for STALE_DAYS is closed so the run can propose again
+      # from the current feed; a younger one still pauses it, with a warning and a job summary instead of a silent pass.
+      - name: Close stale proposal PRs and look for an open one
         id: open
-        run: echo "count=$(gh pr list --label auto-content --state open --json number --jq length)" >> "$GITHUB_OUTPUT"
+        env:
+          STALE_DAYS: '14'
+        run: |
+          cutoff=$(date -u -d "-${STALE_DAYS} days" +%s)
+          gh pr list --label auto-content --state open --json number,createdAt,headRefName \
+            --jq '.[] | "\(.number) \(.createdAt) \(.headRefName)"' |
+          while read -r number created branch; do
+            if [ "$(date -u -d "$created" +%s)" -lt "$cutoff" ]; then
+              gh pr close "$number" --delete-branch \
+                --comment "Closed automatically: unreviewed for more than ${STALE_DAYS} days. This week's run proposes again from the current feed."
+              echo "::notice::Closed stale proposal PR #$number ($branch), opened $created"
+            fi
+          done
+          count=$(gh pr list --label auto-content --state open --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" != "0" ]; then
+            open=$(gh pr list --label auto-content --state open --json number --jq 'map("#\(.number)") | join(", ")')
+            echo "::warning::Skipped this week's proposal: $open is still open and waiting for review."
+            echo "### Skipped: proposal PR $open is waiting for review" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Refresh feed and signals
         if: steps.open.outputs.count == '0'
