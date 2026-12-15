@@ -3,7 +3,7 @@ window.IAM_DATA = {
  "meta": {
   "schemaVersion": 1,
   "datasetVersion": "2026.11.0",
-  "lastUpdated": "2026-11-09",
+  "lastUpdated": "2026-12-15",
   "disclaimer": "Curated summary; verify before acting. Anything marked \"Needs verification\" has unconfirmed claims."
  },
  "taxonomy": {
@@ -177,12 +177,14 @@ window.IAM_DATA = {
    "impact": "high",
    "momentum": "rising",
    "summary": "Passkeys are FIDO2/WebAuthn credentials that replace passwords with public-key cryptography bound to a device or synced across a user's devices, resisting phishing and credential reuse.",
-   "whyItMatters": "Passwords and one-time codes are widely targeted by phishing and credential stuffing. Passkeys remove the shared secret from the login flow, which can reduce phishing exposure and password-reset workload, but they force a rethink of enrollment, recovery and lost-device processes. The FIDO Alliance estimated in October 2026 that 7 billion passkeys are in use worldwide.",
+   "whyItMatters": "Passwords and one-time codes are widely targeted by phishing and credential stuffing. Passkeys remove the shared secret from login, which can reduce phishing exposure and reset workload, but require rethinking enrollment, recovery and lost-device processes. The FIDO Alliance estimated in October 2026 that 7 billion passkeys are in use. In December 2026 it launched work on a carrier-backed phone number possession protocol intended to replace SMS one-time codes.",
    "risks": [
     "Account recovery can become the weakest link",
+    "Attackers who gain account access may enroll their own passkey, so new registrations need monitoring",
     "Synced passkeys shift trust to the credential manager or platform provider",
     "Legacy applications keep passwords alive in mixed estates",
-    "Attestation and assurance needs differ for regulated use cases"
+    "Attestation and assurance needs differ for regulated use cases",
+    "Advances in cryptographic research raise questions about the long-term security of algorithms such as P-256"
    ],
    "keyStandards": [
     "FIDO2 (WebAuthn + CTAP)",
@@ -241,11 +243,59 @@ window.IAM_DATA = {
      "type": "standard",
      "published": "2026-09-15",
      "accessed": "2026-11-09"
+    },
+    {
+     "title": "FIDO Alliance Launches Effort to End Industry Reliance on Phishable SMS OTPs",
+     "publisher": "FIDO Alliance",
+     "url": "https://fidoalliance.org/fido-alliance-launches-effort-to-end-industry-reliance-on-phishable-sms-otps/",
+     "type": "news",
+     "published": "2026-12-03",
+     "accessed": "2026-12-15"
+    },
+    {
+     "title": "Fintech News: FIDO Alliance Launches Global Initiative to Replace Phishable SMS One-Time Passwords",
+     "publisher": "FIDO Alliance",
+     "url": "https://fidoalliance.org/fintech-news-fido-alliance-launches-global-initiative-to-replace-phishable-sms-one-time-passwords/",
+     "type": "news",
+     "published": "2026-12-07",
+     "accessed": "2026-12-15"
+    },
+    {
+     "title": "Biometric Update: FIDO is developing a standard for verifying phone number possession",
+     "publisher": "FIDO Alliance",
+     "url": "https://fidoalliance.org/biometric-update-fido-is-developing-a-standard-for-verifying-phone-number-possession/",
+     "type": "news",
+     "published": "2026-12-03",
+     "accessed": "2026-12-15"
+    },
+    {
+     "title": "Biometric Update: FIDO Alliance counts 7 billion passkeys as adoption gains momentum",
+     "publisher": "FIDO Alliance",
+     "url": "https://fidoalliance.org/biometric-update-fido-alliance-counts-7-billion-passkeys-as-adoption-gains-momentum/",
+     "type": "news",
+     "published": "2026-10-30",
+     "accessed": "2026-12-15"
+    },
+    {
+     "title": "Security Boulevard: Attackers Can’t Steal Passkeys, So They’re Enrolling Their Own",
+     "publisher": "FIDO Alliance",
+     "url": "https://fidoalliance.org/security-boulevard-attackers-cant-steal-passkeys-so-theyre-enrolling-their-own/",
+     "type": "news",
+     "published": "2026-11-13",
+     "accessed": "2026-12-15"
+    },
+    {
+     "title": "Why Passkeys Remain Essential as Cryptography Evolves",
+     "publisher": "FIDO Alliance",
+     "url": "https://fidoalliance.org/why-passkeys-remain-essential-as-cryptography-evolves/",
+     "type": "news",
+     "published": "2026-12-14",
+     "accessed": "2026-12-15"
     }
    ],
    "needsVerification": true,
-   "verificationNotes": "Automated update on 2026-11-05 from https://www.w3.org/news/2026/web-authentication-an-api-for-accessing-public-key-credentials-level-3-is-now-a-w3c-recommendation/, https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/. Not reviewed by a person. Automated update on 2026-11-09 from https://www.w3.org/news/2026/first-public-working-draft-web-authentication-an-api-for-accessing-public-key-credentials-level-4/. Not reviewed by a person.",
-   "lastUpdated": "2026-11-09"
+   "verificationNotes": "Automated update on 2026-11-05 from https://www.w3.org/news/2026/web-authentication-an-api-for-accessing-public-key-credentials-level-3-is-now-a-w3c-recommendation/, https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/. Not reviewed by a person. Automated update on 2026-11-09 from https://www.w3.org/news/2026/first-public-working-draft-web-authentication-an-api-for-accessing-public-key-credentials-level-4/. Not reviewed by a person. Automated update on 2026-12-15 from https://fidoalliance.org/fido-alliance-launches-effort-to-end-industry-reliance-on-phishable-sms-otps/, https://fidoalliance.org/fintech-news-fido-alliance-launches-global-initiative-to-replace-phishable-sms-one-time-passwords/, https://fidoalliance.org/biometric-update-fido-is-developing-a-standard-for-verifying-phone-number-possession/, https://fidoalliance.org/biometric-update-fido-alliance-counts-7-billion-passkeys-as-adoption-gains-momentum/, https://fidoalliance.org/security-boulevard-attackers-cant-steal-passkeys-so-theyre-enrolling-their-own/, https://fidoalliance.org/why-passkeys-remain-essential-as-cryptography-evolves/. Not reviewed by a person.",
+   "lastUpdated": "2026-12-15"
   },
   {
    "id": "zero-trust-identity",
@@ -653,7 +703,7 @@ window.IAM_DATA = {
    "impact": "high",
    "momentum": "rising",
    "summary": "AI agents act on behalf of users and call tools and APIs, raising new questions about how to identify, authenticate, authorize, delegate to and audit autonomous software actors.",
-   "whyItMatters": "Agents can chain actions across systems using delegated credentials, which strains models built for human sessions and static service accounts. Scoped, short-lived, auditable delegation is an active area of standards and product work. Agent-initiated payments raise a further question: who the agent is and what the consumer has authorized it to do. The OpenID Foundation raised this in its comments on a draft EMVCo agentic payments framework.",
+   "whyItMatters": "Agents chain actions across systems with delegated credentials, straining models built for human sessions and service accounts. Standards work is active: in November 2026 the OpenID Foundation launched an Agent Auth (AAuth) Working Group, and its AI Identity Management Community Group partnered with Gartner on an MCP security interoperability test. Agent-initiated payments raise questions of agent identity and consumer authorization, as the OpenID Foundation noted on a draft EMVCo framework.",
    "risks": [
     "Over-broad delegated tokens give an agent more access than the task needs",
     "Prompt injection can turn legitimate agent access into misuse",
@@ -742,11 +792,27 @@ window.IAM_DATA = {
      "type": "news",
      "published": "2026-10-05",
      "accessed": "2026-11-09"
+    },
+    {
+     "title": "Announcing the Agent Auth (AAuth) Working Group",
+     "publisher": "OpenID Foundation",
+     "url": "https://openid.net/announcing-the-agent-auth-aauth-working-group/",
+     "type": "news",
+     "published": "2026-11-24",
+     "accessed": "2026-12-15"
+    },
+    {
+     "title": "Securing AI agents: MCP interoperability results at Gartner",
+     "publisher": "OpenID Foundation",
+     "url": "https://openid.net/securing-ai-agents-mcp-interoperability-results-at-gartner/",
+     "type": "news",
+     "published": "2026-12-08",
+     "accessed": "2026-12-15"
     }
    ],
    "needsVerification": true,
-   "verificationNotes": "Automated update on 2026-11-05 from https://openid.net/oidf-publishes-threat-model-for-cross-boundary-ai-agents/. Not reviewed by a person. Automated update on 2026-11-09 from https://openid.net/oidf-responds-to-emvco-agentic-payments-framework-draft/, https://fidoalliance.org/authenticate-2026-day-3-trusting-the-transaction-in-the-agentic-economy/, https://fidoalliance.org/id-tech-idemia-adds-passkeys-and-restricted-use-tokens-for-ai-agent-payments/. Not reviewed by a person.",
-   "lastUpdated": "2026-11-09"
+   "verificationNotes": "Automated update on 2026-11-05 from https://openid.net/oidf-publishes-threat-model-for-cross-boundary-ai-agents/. Not reviewed by a person. Automated update on 2026-11-09 from https://openid.net/oidf-responds-to-emvco-agentic-payments-framework-draft/, https://fidoalliance.org/authenticate-2026-day-3-trusting-the-transaction-in-the-agentic-economy/, https://fidoalliance.org/id-tech-idemia-adds-passkeys-and-restricted-use-tokens-for-ai-agent-payments/. Not reviewed by a person. Automated update on 2026-12-15 from https://openid.net/announcing-the-agent-auth-aauth-working-group/, https://openid.net/securing-ai-agents-mcp-interoperability-results-at-gartner/. Not reviewed by a person.",
+   "lastUpdated": "2026-12-15"
   },
   {
    "id": "identity-regulation",
@@ -768,7 +834,8 @@ window.IAM_DATA = {
    "keyStandards": [
     "NIS2 Directive (EU) 2022/2555",
     "DORA Regulation (EU) 2022/2554",
-    "NIST SP 800-63-4"
+    "NIST SP 800-63-4",
+    "ISO/IEC 25831 (OpenID for Identity Assurance 1.0)"
    ],
    "relatedTrends": [
     "decentralized-identity-wallets",
@@ -798,11 +865,19 @@ window.IAM_DATA = {
      "type": "government",
      "published": "2025-07",
      "accessed": "2026-11-04"
+    },
+    {
+     "title": "OpenID for Identity Assurance published as an ISO/IEC standard",
+     "publisher": "OpenID Foundation",
+     "url": "https://openid.net/openid-for-identity-assurance-published-as-an-iso-iec-standard/",
+     "type": "news",
+     "published": "2026-12-03",
+     "accessed": "2026-12-15"
     }
    ],
-   "needsVerification": false,
-   "verificationNotes": "",
-   "lastUpdated": "2026-11-04"
+   "needsVerification": true,
+   "verificationNotes": "Automated update on 2026-12-15 from https://openid.net/openid-for-identity-assurance-published-as-an-iso-iec-standard/. Not reviewed by a person.",
+   "lastUpdated": "2026-12-15"
   }
  ],
  "recommendations": [
